@@ -17,7 +17,14 @@ class SpecialRequestToBeForgotten extends UnlistedSpecialPage {
 		private readonly UserFactory $userFactory,
 		private readonly RTBFService $rtbfService
 	) {
-		parent::__construct( 'RequestToBeForgotten', 'editmyprivateinfo' );
+		parent::__construct( 'RequestToBeForgotten' );
+	}
+
+	/**
+	 * @return string
+	 */
+	public function getRestriction(): string {
+		return 'editmyprivateinfo';
 	}
 
 	/**
